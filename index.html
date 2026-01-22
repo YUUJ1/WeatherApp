@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weather App - Get current weather and 5-day forecast for any city">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Weather App</h1>
+        <p class="header__subtitle">Get accurate weather forecasts</p>
+    </header>
+
+    <main class="main-container">
+        <section class="search-section" aria-label="Search for weather">
+            <form class="search-form" id="searchForm" aria-label="City search form">
+                <div class="search-form__group">
+                    <label for="cityInput" class="visually-hidden">Enter city name</label>
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        class="search-form__input" 
+                        placeholder="Enter city name (e.g., London, New York)"
+                        aria-label="City name input"
+                        autocomplete="off"
+                    >
+                    <button 
+                        type="submit" 
+                        class="search-form__button"
+                        aria-label="Search weather"
+                    >
+                        Search
+                    </button>
+                </div>
+                <div class="search-form__error" id="validationError" role="alert" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <div class="loading" id="loadingIndicator" aria-live="polite" aria-label="Loading weather data">
+            <div class="loading__spinner"></div>
+            <p class="loading__text">Loading weather data...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage" role="alert" aria-live="assertive"></div>
+
+        <div class="content-grid">
+            <section class="weather-section">
+                <div class="current-weather" id="currentWeather" aria-label="Current weather information">
+                    <div class="empty-state" id="emptyState">
+                        <p class="empty-state__text">Search for a city to see weather information</p>
+                    </div>
+                </div>
+
+                <div class="hourly-link-container" id="hourlyLinkContainer" style="display: none;">
+                    <a id="hourlyLink" class="btn btn--hourly" href="hourly.html" aria-label="View hourly forecast">
+                        View Hourly Forecast
+                    </a>
+                </div>
+
+                <div class="forecast-section" id="forecastSection" aria-label="5-day weather forecast">
+                    <h2 class="forecast-section__title">5-Day Forecast</h2>
+                    <div class="forecast-container" id="forecastContainer"></div>
+                </div>
+            </section>
+
+            <aside class="sidebar" aria-label="Favorites and recent searches">
+                <section class="favorites-section">
+                    <h2 class="sidebar__title">Favorites</h2>
+                    <div class="favorites-container" id="favoritesContainer">
+                        <p class="empty-message">No favorite cities yet</p>
+                    </div>
+                </section>
+
+                <section class="recent-searches-section">
+                    <h2 class="sidebar__title">Recent Searches</h2>
+                    <div class="recent-searches-container" id="recentSearchesContainer">
+                        <p class="empty-message">No recent searches</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
